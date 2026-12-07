@@ -1,0 +1,64 @@
+{"id": "q00", "question": "How much will 1,000 grow to after two years at 5% annual interest?", "gold_doc": "compound_interest", "kind": "direct"}
+{"id": "q01", "question": "What is the rule of 72 used for?", "gold_doc": "compound_interest", "kind": "direct"}
+{"id": "q02", "question": "Does compounding monthly instead of yearly matter much at low rates?", "gold_doc": "compound_interest", "kind": "direct"}
+{"id": "q03", "question": "What is credit utilisation and what level is considered healthy?", "gold_doc": "credit_score", "kind": "direct"}
+{"id": "q04", "question": "Does checking my own credit score hurt it?", "gold_doc": "credit_score", "kind": "direct"}
+{"id": "q05", "question": "Which factor affects a credit score the most?", "gold_doc": "credit_score", "kind": "direct"}
+{"id": "q06", "question": "What should I do before opening a chargeback?", "gold_doc": "card_chargebacks", "kind": "direct"}
+{"id": "q07", "question": "What evidence do I give the card issuer for a dispute?", "gold_doc": "card_chargebacks", "kind": "direct"}
+{"id": "q08", "question": "Is a chargeback guaranteed to be successful?", "gold_doc": "card_chargebacks", "kind": "direct"}
+{"id": "q09", "question": "What is the mid-market exchange rate?", "gold_doc": "fx_fees", "kind": "direct"}
+{"id": "q10", "question": "Why can weekend currency conversions cost more?", "gold_doc": "fx_fees", "kind": "direct"}
+{"id": "q11", "question": "Should I pay in local currency or my home currency when abroad by card?", "gold_doc": "fx_fees", "kind": "direct"}
+{"id": "q12", "question": "How is income divided in the 50/30/20 rule?", "gold_doc": "budgeting_50_30_20", "kind": "direct"}
+{"id": "q13", "question": "What if my rent takes more than half of my pay?", "gold_doc": "budgeting_50_30_20", "kind": "direct"}
+{"id": "q14", "question": "How can I make saving automatic?", "gold_doc": "budgeting_50_30_20", "kind": "direct"}
+{"id": "q15", "question": "How many months of expenses should an emergency fund cover?", "gold_doc": "emergency_fund", "kind": "direct"}
+{"id": "q16", "question": "Where should I keep my emergency savings?", "gold_doc": "emergency_fund", "kind": "direct"}
+{"id": "q17", "question": "What if I can't afford a full emergency fund yet?", "gold_doc": "emergency_fund", "kind": "direct"}
+{"id": "q18", "question": "What is a real interest rate?", "gold_doc": "inflation", "kind": "direct"}
+{"id": "q19", "question": "How do central banks use interest rates against rising prices?", "gold_doc": "inflation", "kind": "direct"}
+{"id": "q20", "question": "If inflation is 3% how much will something costing 100 cost next year?", "gold_doc": "inflation", "kind": "direct"}
+{"id": "q21", "question": "Why do index funds have low fees?", "gold_doc": "index_funds", "kind": "direct"}
+{"id": "q22", "question": "Do index funds protect me when the whole market falls?", "gold_doc": "index_funds", "kind": "direct"}
+{"id": "q23", "question": "What is dollar-cost averaging?", "gold_doc": "index_funds", "kind": "direct"}
+{"id": "q24", "question": "Why are authenticator apps safer than SMS codes?", "gold_doc": "two_factor_auth", "kind": "direct"}
+{"id": "q25", "question": "Should I tell a bank employee my one-time code?", "gold_doc": "two_factor_auth", "kind": "direct"}
+{"id": "q26", "question": "What kinds of proof are used in two-factor authentication?", "gold_doc": "two_factor_auth", "kind": "direct"}
+{"id": "q27", "question": "What are warning signs of a phishing message?", "gold_doc": "phishing_scams", "kind": "direct"}
+{"id": "q28", "question": "What should I do if I already sent money to a scammer?", "gold_doc": "phishing_scams", "kind": "direct"}
+{"id": "q29", "question": "Will a real bank ask me to move money to a safe account?", "gold_doc": "phishing_scams", "kind": "direct"}
+{"id": "q30", "question": "What does APR include that the plain interest rate does not?", "gold_doc": "loan_apr", "kind": "direct"}
+{"id": "q31", "question": "Is a fixed rate or a variable rate more predictable?", "gold_doc": "loan_apr", "kind": "direct"}
+{"id": "q32", "question": "Why might a longer loan term cost more overall?", "gold_doc": "loan_apr", "kind": "direct"}
+{"id": "q33", "question": "What is the difference between an arranged and an unarranged overdraft?", "gold_doc": "overdraft", "kind": "direct"}
+{"id": "q34", "question": "How can I avoid overdraft charges?", "gold_doc": "overdraft", "kind": "direct"}
+{"id": "q35", "question": "Are overdrafts suitable for regular borrowing?", "gold_doc": "overdraft", "kind": "direct"}
+{"id": "q36", "question": "What is the difference between a standing order and a direct debit?", "gold_doc": "direct_debit_vs_standing_order", "kind": "direct"}
+{"id": "q37", "question": "How do I cancel a direct debit?", "gold_doc": "direct_debit_vs_standing_order", "kind": "direct"}
+{"id": "q38", "question": "Who controls the payment amount in a standing order?", "gold_doc": "direct_debit_vs_standing_order", "kind": "direct"}
+{"id": "q39", "question": "What kinds of diversification exist?", "gold_doc": "diversification", "kind": "direct"}
+{"id": "q40", "question": "Can diversification remove all investment risk?", "gold_doc": "diversification", "kind": "direct"}
+{"id": "q41", "question": "What is the downside of over-diversifying?", "gold_doc": "diversification", "kind": "direct"}
+{"id": "q42", "question": "What is the current price of Bitcoin?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q43", "question": "How do I file a tax return for freelance income?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q44", "question": "Which stocks will go up next year?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q45", "question": "What is the capital of Portugal?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q46", "question": "How do mortgages work for first-time buyers?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q47", "question": "Explain how cryptocurrency mining works.", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q48", "question": "What is the best savings account interest rate today?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q49", "question": "How do I invest in real estate?", "gold_doc": null, "kind": "unanswerable"}
+{"id": "q50", "question": "Roughly how long until my money doubles if it earns 8% a year?", "gold_doc": "compound_interest", "kind": "paraphrase"}
+{"id": "q51", "question": "Why did my lending reputation drop after I applied for several cards?", "gold_doc": "credit_score", "kind": "paraphrase"}
+{"id": "q52", "question": "A seller never delivered my parcel. How do I get the bank to take the money back?", "gold_doc": "card_chargebacks", "kind": "paraphrase"}
+{"id": "q53", "question": "Why did my holiday spending cost extra when converting pounds to euros?", "gold_doc": "fx_fees", "kind": "paraphrase"}
+{"id": "q54", "question": "I take home 3,000 a month. How much should go to savings?", "gold_doc": "budgeting_50_30_20", "kind": "paraphrase"}
+{"id": "q55", "question": "How much cash should I keep for a rainy day?", "gold_doc": "emergency_fund", "kind": "paraphrase"}
+{"id": "q56", "question": "Why does my money buy less than it did five years ago?", "gold_doc": "inflation", "kind": "paraphrase"}
+{"id": "q57", "question": "Is it smarter to track the whole stock market cheaply than to pick winners?", "gold_doc": "index_funds", "kind": "paraphrase"}
+{"id": "q58", "question": "Someone stole my password. What extra login step would have stopped them?", "gold_doc": "two_factor_auth", "kind": "paraphrase"}
+{"id": "q59", "question": "I got a text saying my bank account will be frozen unless I click a link. Is it genuine?", "gold_doc": "phishing_scams", "kind": "paraphrase"}
+{"id": "q60", "question": "Which number should I compare across lenders to see the true yearly cost?", "gold_doc": "loan_apr", "kind": "paraphrase"}
+{"id": "q61", "question": "I went below zero in my current account. Why am I being charged so much?", "gold_doc": "overdraft", "kind": "paraphrase"}
+{"id": "q62", "question": "My landlord receives the same sum from me on the first of each month. How was that set up?", "gold_doc": "direct_debit_vs_standing_order", "kind": "paraphrase"}
+{"id": "q63", "question": "Is it risky to own shares of only one company?", "gold_doc": "diversification", "kind": "paraphrase"}
