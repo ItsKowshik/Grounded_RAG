@@ -1,4 +1,4 @@
-# grounded-rag-eval
+#   Grounded-RAG
 
 A small retrieval-augmented question-answering system that answers only from a document set, cites its sources, refuses when the documents don't cover the question, and ships with an evaluation harness that measures all three.
 
