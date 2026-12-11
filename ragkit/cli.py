@@ -37,6 +37,26 @@ def cmd_eval(args: argparse.Namespace) -> None:
     print(f"\nfull results written to {out}")
 
 
+def cmd_judge(args: argparse.Namespace) -> None:
+    from .judge import evaluate_judge, make_judge
+
+    pipe = default_pipeline(args.docs, args.retriever, args.generator, args.min_evidence)
+    result = evaluate_judge(pipe, load_qa(args.qa), make_judge(args.judge))
+    print(json.dumps(result, indent=2))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+
+
+def cmd_agent(args: argparse.Namespace) -> None:
+    from .agent import run_agent
+
+    pipe = default_pipeline(args.docs, args.retriever, args.generator, args.min_evidence)
+    result = run_agent(pipe, args.question)
+    print(result["answer"])
+    print(f"\ntools used: {', '.join(result['tools_used'])}")
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ragkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -56,6 +76,24 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--out", default="results/eval.json")
     ev.add_argument("--dense", action="store_true", help="include dense retrievers (needs sentence-transformers)")
     ev.set_defaults(func=cmd_eval)
+
+    jd = sub.add_parser("judge", help="grade an answer judge on real and planted answers")
+    jd.add_argument("--judge", default="lexical", help="lexical | ollama | openai")
+    jd.add_argument("--docs", default=None)
+    jd.add_argument("--qa", default="data/eval/qa.jsonl")
+    jd.add_argument("--retriever", default=None)
+    jd.add_argument("--generator", default=None)
+    jd.add_argument("--min-evidence", type=float, default=0.14)
+    jd.add_argument("--out", default="results/judge.json")
+    jd.set_defaults(func=cmd_judge)
+
+    ag = sub.add_parser("agent", help="answer with the LangGraph tool-using agent (needs langgraph)")
+    ag.add_argument("question")
+    ag.add_argument("--docs", default=None)
+    ag.add_argument("--retriever", default=None)
+    ag.add_argument("--generator", default=None)
+    ag.add_argument("--min-evidence", type=float, default=None)
+    ag.set_defaults(func=cmd_agent)
 
     args = parser.parse_args(argv)
     args.func(args)

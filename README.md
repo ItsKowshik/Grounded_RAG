@@ -22,7 +22,7 @@ question ──► evidence check ──► retrieve (BM25 + TF-IDF, rank fusion
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                          # 28 tests
+python -m pytest -q                          # 53 tests
 python -m ragkit.cli ask "What is the rule of 72 used for?"
 python -m ragkit.cli eval                    # writes results/eval.json
 uvicorn ragkit.api:app --port 8000           # then POST /ask {"question": "..."}
@@ -81,6 +81,40 @@ What the numbers say:
 - Fusing BM25 and TF-IDF adds nothing here. They are both bag-of-words models and fail on the same questions.
 - The refusal signal is weak. A TF-IDF similarity threshold catches clearly off-topic questions but lets through near-topic ones.
 
+## Answer judge (faithfulness)
+
+`ragkit/judge.py` adds an answer-level check next to the lexical groundedness score. A judge reads the question, the answer and the retrieved sources and says whether every claim is supported.
+
+- `LexicalJudge`: no model. An answer is faithful when its sentences' content words appear in the sources.
+- `LLMJudge`: asks a chat model for a JSON verdict (`{"faithful": true|false, "reason": "..."}`). The model call is injected, with Ollama and OpenAI-compatible backends provided. Unparseable replies and failed calls are reported as `None` and counted separately, never scored as a pass or a fail.
+
+The judge is graded too, because an unchecked judge is just another opinion. `python -m ragkit.cli judge` takes each answered question and scores two things: the pipeline's real answer, which should be called faithful, and a planted answer (the answer to a different question, paired with this question's sources), which should be called unfaithful.
+
+Measured with the lexical judge on the 64-question set (55 answered):
+
+| check | result |
+|---|---|
+| real answers called faithful | 55 of 55 (1.00) |
+| planted answers caught | 48 of 55 (0.87) |
+| unparsed verdicts | 0 |
+
+The real-answer result is expected: the extractive generator copies sentences from its sources, so it passes by construction. The planted result is the informative one, and a lexical check misses 13% of them, mostly where the wrong answer shares vocabulary with the right sources. The LLM judge has been tested with scripted replies only (prompt content, JSON parsing, failure handling). It has not been run against a live model.
+
+## Tool-using agent (LangGraph)
+
+`ragkit/agent.py` wraps the pipeline in a small LangGraph graph: plan, act (repeated while steps remain), finish. Two tools are available: `search_docs` (the cited RAG answer or a refusal) and `compound_interest` (a calculator, so numbers are computed and not guessed).
+
+```bash
+pip install -r requirements-agent.txt
+python -m ragkit.cli agent "What is compound interest, and what would \$1,000 at 5% become after 10 years?"
+```
+
+The default planner is rule-based, so the graph runs with no model. `LLMPlanner` takes a chat function instead, validates the plan it returns (known tools only, at most two steps, arguments present) and falls back to a plain document search when the reply is invalid. A tool error is returned as an observation and does not crash the graph. The LLM planner is tested with scripted replies only, and the agent is small by design: it shows the graph structure and tool boundary, and it is not a general-purpose agent.
+
+## Deploying
+
+`deploy/azure/README.md` has the Azure Container Apps commands, and `.github/workflows/deploy-azure.yml` runs them on manual trigger. Neither has been run, so this repository makes no claim to be deployed on Azure.
+
 ## Known failures
 
 - `How do mortgages work for first-time buyers?` is answered with an irrelevant passage about compounding debt. The corpus mentions borrowing, so the evidence score clears the threshold. A similarity threshold cannot tell "related" from "answers the question".
@@ -90,23 +124,25 @@ What the numbers say:
 ## Not yet measured
 
 - **Dense retrieval.** `DenseRetriever` (E5-small-v2) is implemented behind the same interface and is not in the results above because the model could not be downloaded when this was built. Run `pip install -r requirements-dense.txt && python -m ragkit.cli eval --dense` and add the rows to this README.
-- **LLM backends.** The Ollama and OpenAI-compatible generators are unit-tested with mocked HTTP responses only, not against a live model. Groundedness is scored with a lexical proxy, not an LLM judge or human review.
-- **Docker image.** The Dockerfile has not been built here.
+- **LLM backends.** The Ollama and OpenAI-compatible generators, the LLM judge and the LLM planner are tested with mocked replies only, not against a live model. The lexical judge is the only judge that has been measured.
+- **Docker image and Azure.** The Dockerfile has not been built here (no Docker daemon was available), and nothing has been deployed to Azure.
 
 ## Next steps
 
 1. Add the dense and hybrid-with-dense rows and compare against the lexical gap above.
 2. Replace the TF-IDF refusal signal with a dense similarity score or an LLM judge, and re-measure refusal recall.
-3. Add an answer-level metric: keyword or LLM-judge faithfulness on a labelled subset.
+3. Run the LLM judge against a live model and compare it with the lexical judge on the planted answers.
+4. Build the image, deploy it with the Azure instructions, and record the result.
 
 ## Layout
 
 ```
-ragkit/        corpus, retrievers, generate, pipeline, evalkit, api, cli
+ragkit/        corpus, retrievers, generate, pipeline, evalkit, judge, agent, api, cli
+deploy/azure/  Azure Container Apps instructions (not yet run)
 data/docs/     14 source documents
 data/eval/     qa.jsonl
-tests/         28 tests (retrieval, fusion, metrics, citations, fallback, API)
-results/       eval.json from the last run
+tests/         53 tests (retrieval, fusion, metrics, citations, fallback, API, judge, agent)
+results/       eval.json and judge.json from the last runs
 ```
 
 MIT licence.

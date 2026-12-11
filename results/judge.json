@@ -1,0 +1,9 @@
+{
+  "judge": "lexical",
+  "answered": 55,
+  "real_scored": 55,
+  "real_called_faithful": 1.0,
+  "planted_scored": 55,
+  "planted_caught": 0.8727272727272727,
+  "unparsed": 0
+}

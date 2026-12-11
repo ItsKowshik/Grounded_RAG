@@ -1,0 +1,29 @@
+name: deploy-azure
+# Manual only. Not yet run: needs the AZURE_CREDENTIALS secret and an existing resource group.
+on: workflow_dispatch
+
+env:
+  RESOURCE_GROUP: rg-grounded-rag
+  APP_NAME: grounded-rag
+  LOCATION: westeurope
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - uses: azure/CLI@v2
+        with:
+          inlineScript: |
+            az extension add --name containerapp --upgrade
+            az containerapp up \
+              --name "$APP_NAME" \
+              --resource-group "$RESOURCE_GROUP" \
+              --location "$LOCATION" \
+              --source . \
+              --ingress external \
+              --target-port 8000 \
+              --env-vars RAG_GENERATOR=extractive RAG_RETRIEVER=hybrid
