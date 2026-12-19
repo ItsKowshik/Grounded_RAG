@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Callable, TypedDict
+from collections.abc import Callable
+from typing import TypedDict
 
 from .pipeline import RAGPipeline
 

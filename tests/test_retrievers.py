@@ -1,5 +1,5 @@
 from ragkit.corpus import Chunk
-from ragkit.retrievers import HybridRetriever, Hit, dedupe_by_doc
+from ragkit.retrievers import Hit, HybridRetriever, dedupe_by_doc
 
 
 def test_bm25_finds_rule_of_72(retrievers):

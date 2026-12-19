@@ -18,8 +18,8 @@ from .generate import (
 from .retrievers import (
     BM25Retriever,
     DenseRetriever,
-    HybridRetriever,
     Hit,
+    HybridRetriever,
     Retriever,
     TfidfRetriever,
 )

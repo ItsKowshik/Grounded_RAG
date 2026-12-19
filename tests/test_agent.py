@@ -2,7 +2,12 @@ import pytest
 
 pytest.importorskip("langgraph")
 
-from ragkit.agent import LLMPlanner, RulePlanner, compound_interest, run_agent  # noqa: E402
+from ragkit.agent import (  # noqa: E402
+    LLMPlanner,
+    RulePlanner,
+    compound_interest,
+    run_agent,
+)
 from ragkit.pipeline import default_pipeline  # noqa: E402
 
 
@@ -46,7 +51,9 @@ def test_agent_refusal_passes_through_from_the_pipeline(pipe):
 
 
 def test_llm_planner_accepts_a_valid_plan():
-    chat = lambda s, u: '{"steps": [{"tool": "compound_interest", "args": {"principal": 100, "annual_rate_percent": 10, "years": 2}}]}'
+    def chat(system, user):
+        return '{"steps": [{"tool": "compound_interest", "args": {"principal": 100, "annual_rate_percent": 10, "years": 2}}]}'
+
     assert LLMPlanner(chat).plan("anything")[0]["tool"] == "compound_interest"
 
 
