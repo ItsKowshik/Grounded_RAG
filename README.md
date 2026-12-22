@@ -22,7 +22,7 @@ question ──► evidence check ──► retrieve (BM25 + TF-IDF, rank fusion
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                          # 53 tests
+python -m pytest -q                          # 55 tests
 python -m ragkit.cli ask "What is the rule of 72 used for?"
 python -m ragkit.cli eval                    # writes results/eval.json
 uvicorn ragkit.api:app --port 8000           # then POST /ask {"question": "..."}
@@ -143,7 +143,7 @@ ragkit/        corpus, retrievers, generate, pipeline, evalkit, judge, agent, ap
 deploy/azure/  Azure Container Apps instructions (not yet run)
 data/docs/     14 source documents
 data/eval/     qa.jsonl
-tests/         53 tests (retrieval, fusion, metrics, citations, fallback, API, judge, agent)
+tests/         55 tests (retrieval, fusion, metrics, citations, fallback, API, judge, agent)
 results/       eval.json and judge.json from the last runs
 ```
 
