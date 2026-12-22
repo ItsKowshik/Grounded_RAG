@@ -57,28 +57,30 @@ Use your own documents: put `.md` files in a folder (first `# ` line is the titl
 
 Measured with `python -m ragkit.cli eval` on the data above.
 
+Values are the mean with a 95% bootstrap interval in brackets (1,000 resamples of the questions, fixed seed).
+
 Direct questions, n=42:
 
 | retriever | recall@1 | recall@3 | recall@5 | MRR |
 |---|---|---|---|---|
-| bm25 | 0.952 | 1.000 | 1.000 | 0.976 |
-| tfidf | 0.952 | 1.000 | 1.000 | 0.976 |
-| hybrid | 0.952 | 1.000 | 1.000 | 0.976 |
+| bm25 | 0.952 [0.88, 1.00] | 1.000 [1.00, 1.00] | 1.000 [1.00, 1.00] | 0.976 [0.94, 1.00] |
+| tfidf | 0.952 [0.88, 1.00] | 1.000 [1.00, 1.00] | 1.000 [1.00, 1.00] | 0.976 [0.94, 1.00] |
+| hybrid | 0.952 [0.88, 1.00] | 1.000 [1.00, 1.00] | 1.000 [1.00, 1.00] | 0.976 [0.94, 1.00] |
 
 Paraphrased questions, n=14:
 
 | retriever | recall@1 | recall@3 | recall@5 | MRR |
 |---|---|---|---|---|
-| bm25 | 0.571 | 0.714 | 0.857 | 0.693 |
-| tfidf | 0.571 | 0.786 | 0.857 | 0.699 |
-| hybrid | 0.571 | 0.786 | 0.857 | 0.691 |
+| bm25 | 0.571 [0.29, 0.79] | 0.714 [0.43, 0.93] | 0.857 [0.64, 1.00] | 0.693 [0.50, 0.88] |
+| tfidf | 0.571 [0.29, 0.79] | 0.786 [0.57, 1.00] | 0.857 [0.64, 1.00] | 0.699 [0.52, 0.88] |
+| hybrid | 0.571 [0.29, 0.79] | 0.786 [0.57, 1.00] | 0.857 [0.64, 1.00] | 0.691 [0.50, 0.88] |
 
 Refusal on the held-out test split (n=32, threshold 0.140 tuned on the dev split): accuracy 0.875, refusal precision 0.500, refusal recall 0.250, 1 question wrongly refused, 3 wrongly answered.
 
 What the numbers say:
 
 - Lexical retrieval is near perfect when the question reuses the document's words and drops sharply when it doesn't (recall@1 0.952 vs 0.571). That gap is the case for dense retrieval.
-- Fusing BM25 and TF-IDF adds nothing here. They are both bag-of-words models and fail on the same questions.
+- Fusing BM25 and TF-IDF adds nothing here. They are both bag-of-words models and fail on the same questions. With 14 paraphrased questions the intervals are wide (recall@1 runs from about 0.29 to 0.79) and overlap completely across the three retrievers, so the small differences between them are not evidence of anything.
 - The refusal signal is weak. A TF-IDF similarity threshold catches clearly off-topic questions but lets through near-topic ones.
 
 ## Answer judge (faithfulness)

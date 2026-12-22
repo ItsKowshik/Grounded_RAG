@@ -1,5 +1,6 @@
 from ragkit.evalkit import (
     Item,
+    bootstrap_ci,
     recall_at_k,
     reciprocal_rank,
     refusal_metrics,
@@ -35,3 +36,16 @@ def test_split_is_deterministic_and_disjoint():
     dev, test = split_dev_test(items)
     assert [i.id for i in dev] == ["q00", "q02", "q04"]
     assert not {i.id for i in dev} & {i.id for i in test}
+
+
+def test_bootstrap_ci_brackets_the_mean_and_is_reproducible():
+    values = [1.0] * 6 + [0.0] * 4
+    lo, hi = bootstrap_ci(values)
+    assert lo <= 0.6 <= hi
+    assert 0.0 < lo and hi < 1.0
+    assert (lo, hi) == bootstrap_ci(values)
+
+
+def test_bootstrap_ci_collapses_when_all_scores_agree():
+    assert bootstrap_ci([1.0] * 12) == (1.0, 1.0)
+    assert bootstrap_ci([]) == (0.0, 0.0)

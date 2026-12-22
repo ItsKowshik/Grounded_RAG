@@ -8,6 +8,7 @@ number is not tuned on the data it is measured on.
 from __future__ import annotations
 
 import json
+import random
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -49,20 +50,36 @@ def reciprocal_rank(ranked: list[str], gold: str) -> float:
     return 0.0
 
 
+def bootstrap_ci(values: list[float], n_boot: int = 1000, alpha: float = 0.05, seed: int = 0) -> tuple[float, float]:
+    """Percentile bootstrap interval for the mean of per-question scores.
+
+    The evaluation set is small, so a single recall number hides how much it would move on a
+    different draw of questions. The seed is fixed so the interval is reproducible.
+    """
+    if not values:
+        return (0.0, 0.0)
+    rng = random.Random(seed)
+    n = len(values)
+    means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
+    lo = means[int((alpha / 2) * n_boot)]
+    hi = means[min(n_boot - 1, int((1 - alpha / 2) * n_boot))]
+    return (lo, hi)
+
+
 def evaluate_retriever(retriever: Retriever, items: list[Item], ks=(1, 3, 5), pool: int = 20) -> dict:
-    """Doc-level retrieval metrics over answerable questions."""
+    """Doc-level retrieval metrics over answerable questions, with 95% bootstrap intervals."""
     answerable = [it for it in items if it.gold_doc]
-    totals = {f"recall@{k}": 0.0 for k in ks}
-    mrr = 0.0
+    per_question: dict[str, list[float]] = {f"recall@{k}": [] for k in ks}
+    per_question["mrr"] = []
     for it in answerable:
         ranked = dedupe_by_doc(retriever.search(it.question, pool))
         for k in ks:
-            totals[f"recall@{k}"] += recall_at_k(ranked, it.gold_doc, k)
-        mrr += reciprocal_rank(ranked, it.gold_doc)
+            per_question[f"recall@{k}"].append(recall_at_k(ranked, it.gold_doc, k))
+        per_question["mrr"].append(reciprocal_rank(ranked, it.gold_doc))
     n = len(answerable) or 1
-    out = {m: v / n for m, v in totals.items()}
-    out["mrr"] = mrr / n
+    out = {m: sum(v) / n for m, v in per_question.items()}
     out["n_answerable"] = len(answerable)
+    out["ci95"] = {m: list(bootstrap_ci(v)) for m, v in per_question.items()}
     return out
 
 
@@ -148,13 +165,17 @@ def to_markdown(results: dict) -> str:
         first = next(iter(results[key].values()))
         lines += [
             "",
-            f"{label}, n={first['n_answerable']}, doc-level:",
+            f"{label}, n={first['n_answerable']}, doc-level (95% bootstrap interval in brackets):",
             "",
             "| retriever | " + " | ".join(cols) + " |",
             "|---|" + "---|" * len(cols),
         ]
         for name, m in results[key].items():
-            lines.append(f"| {name} | " + " | ".join(f"{m[c]:.3f}" for c in cols) + " |")
+            cells = []
+            for c in cols:
+                lo, hi = m["ci95"][c] if "ci95" in m else (None, None)
+                cells.append(f"{m[c]:.3f}" if lo is None else f"{m[c]:.3f} [{lo:.2f}, {hi:.2f}]")
+            lines.append(f"| {name} | " + " | ".join(cells) + " |")
     r = results["refusal_test"]
     lines += [
         "",
